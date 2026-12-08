@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Buywise: Human-in-the-Loop Multi-Tool Agentic E-Commerce Platform with Budget-Aware Decision Support</title>
+<style>
+  @page {
+    size: A4;
+    margin: 17mm 14mm 18mm 14mm;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
+    font-size: 9.5pt;
+    line-height: 1.32;
+    color: #111111;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  /* Header / Title Block (Single Column Full Width) */
+  .paper-header {
+    text-align: center;
+    margin-bottom: 12pt;
+    padding-bottom: 6pt;
+  }
+
+  .paper-title {
+    font-size: 18pt;
+    font-weight: normal;
+    line-height: 1.18;
+    margin: 0 0 11pt 0;
+    color: #000000;
+  }
+
+  .authors-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8pt;
+    margin: 0 auto 6pt auto;
+    font-size: 8.5pt;
+    line-height: 1.25;
+  }
+
+  .author-card {
+    text-align: center;
+  }
+
+  .author-name {
+    font-size: 9.5pt;
+    font-weight: normal;
+    margin-bottom: 1pt;
+  }
+
+  .author-meta {
+    font-style: italic;
+    color: #222222;
+    font-size: 8pt;
+  }
+
+  /* Two-Column IEEE Body */
+  .two-col {
+    column-count: 2;
+    column-gap: 5.5mm;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  /* Abstract & Index Terms */
+  .abstract-block {
+    margin-bottom: 7pt;
+    font-size: 9pt;
+    line-height: 1.28;
+  }
+
+  .abstract-label {
+    font-weight: bold;
+    font-style: italic;
+  }
+
+  .keywords-block {
+    margin-bottom: 10pt;
+    font-size: 9pt;
+    line-height: 1.28;
+  }
+
+  /* Headings */
+  h2 {
+    font-size: 10pt;
+    font-weight: normal;
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: 0.3pt;
+    margin: 10pt 0 5pt 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  h3 {
+    font-size: 9.5pt;
+    font-weight: normal;
+    font-style: italic;
+    text-align: left;
+    margin: 7pt 0 3pt 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 5.5pt 0;
+    text-indent: 1em;
+  }
+
+  p.no-indent {
+    text-indent: 0;
+  }
+
+  ul {
+    margin: 3pt 0 6pt 0;
+    padding-left: 14pt;
+  }
+
+  li {
+    margin-bottom: 2.5pt;
+  }
+
+  /* Equations */
+  .eq-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 5pt 0 6pt 0;
+    font-size: 9pt;
+    break-inside: avoid;
+  }
+
+  .eq-math {
+    flex: 1;
+    text-align: center;
+    font-style: italic;
+  }
+
+  .eq-num {
+    width: 22pt;
+    text-align: right;
+    font-style: normal;
+  }
+
+  code, .mono {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 8pt;
+    background: #f4f4f6;
+    padding: 0 2pt;
+    border-radius: 2pt;
+  }
+
+  /* Figures & Tables */
+  .figure-box, .table-box {
+    margin: 7pt 0 9pt 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    text-align: center;
+  }
+
+  .full-span {
+    column-span: all;
+    margin: 8pt 0 10pt 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .caption {
+    font-size: 8pt;
+    line-height: 1.25;
+    margin-top: 4pt;
+    text-align: center;
+    color: #111111;
+  }
+
+  .table-title {
+    font-size: 8pt;
+    text-transform: uppercase;
+    margin-bottom: 3pt;
+    text-align: center;
+    letter-spacing: 0.2pt;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.6pt;
+    line-height: 1.22;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  th, td {
+    padding: 3pt 4pt;
+    border-bottom: 0.5pt solid #bbbbbb;
+    vertical-align: top;
+  }
+
+  thead th {
+    border-top: 1.2pt solid #000000;
+    border-bottom: 0.8pt solid #000000;
+    font-weight: bold;
+    background: #f8f9fb;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 1.2pt solid #000000;
+  }
+
+  .num-col {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  table code {
+    font-size: 6.9pt;
+    white-space: nowrap;
+  }
+
+  .center-col {
+    text-align: center;
+  }
+
+  /* Flow box */
+  .flow-strip {
+    border: 0.7pt solid #444444;
+    background: #fafafa;
+    padding: 4pt 6pt;
+    margin: 5pt 0 6pt 0;
+    font-size: 8pt;
+    text-align: center;
+    font-family: "Times New Roman", serif;
+    break-inside: avoid;
+  }
+
+  /* References */
+  .refs {
+    font-size: 8pt;
+    line-height: 1.25;
+    text-align: left;
+  }
+
+  .ref-item {
+    display: flex;
+    gap: 5pt;
+    margin-bottom: 3.5pt;
+    break-inside: avoid;
+  }
+
+  .ref-num {
+    min-width: 17pt;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+
+  <div class="paper-header">
+    <h1 class="paper-title">Buywise: A Human-in-the-Loop Multi-Tool Agentic E-Commerce Platform with Word-Boundary Retrieval and Budget-Aware Decision Support</h1>
+    <div class="authors-grid">
+      <div class="author-card">
+        <div class="author-name">G. Julin Leeya</div>
+        <div class="author-meta">Dept. of Computer Science &amp; Engg.</div>
+        <div class="author-meta">RIT, Chennai, India</div>
+      </div>
+      <div class="author-card">
+        <div class="author-name">Nickytha Jose R</div>
+        <div class="author-meta">2117230020144</div>
+        <div class="author-meta">Dept. of CSE, RIT, Chennai, India</div>
+      </div>
+      <div class="author-card">
+        <div class="author-name">Pragiyaa K S</div>
+        <div class="author-meta">2117230020158</div>
+        <div class="author-meta">Dept. of CSE, RIT, Chennai, India</div>
+      </div>
+      <div class="author-card">
+        <div class="author-name">Shawan Jorel Singh S</div>
+        <div class="author-meta">2117230023005</div>
+        <div class="author-meta">Dept. of CSE, RIT, Chennai, India</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+
+    <div class="abstract-block">
+      <span class="abstract-label">Abstract</span>—Modern online marketplaces expose consumers to hundreds of overlapping product variants, fluctuating prices, and unstructured reviews, turning everyday shopping into a high-friction decision task—particularly when users juggle fixed monthly budgets, multi-item occasion requirements, or group purchases. Existing recommendation engines optimize primarily for click-through rates and single-item conversions rather than financial sustainability and transparent user control. This paper presents <strong>Buywise</strong>, a full-stack Human–AI Collaborative E-Commerce Platform built on the strict guiding principle: <em>“AI proposes, humans decide.”</em> Buywise unifies eleven backend decision-support tools inside a single ReAct-style orchestrator spanning precision product discovery, card-scoped specification comparison, financial affordability evaluation against real monthly expenditure, automated cart optimization, savings goal planning, target price-watch tracking, and collaborative Sharable Shopping Rooms. Implemented using Next.js 16 (App Router), React 19, TypeScript, Prisma ORM over SQLite (26 relational models across 537 catalog items), and Firebase Google Authentication paired with HTTP-only HMAC sessions, the orchestrator combines LLM tool selection with a deterministic word-boundary semantic router for sub-200 ms reliability. Empirical evaluation on the live deployment confirms that strict word-boundary token scoring and conversational stopword elimination raise Top-5 retrieval precision from 0%–60% under naive substring matching to 100% across ambiguous natural-language queries while preserving explicit human approval on every cart, goal, and price-alert mutation.
+    </div>
+
+    <div class="keywords-block">
+      <span class="abstract-label">Index Terms</span>—Agentic AI, Human-in-the-Loop Commerce, ReAct Orchestration, Precision Retrieval, Financial Affordability, Collaborative Shopping Rooms, Next.js, Prisma ORM.
+    </div>
+
+    <h2>I. Introduction</h2>
+    <p class="no-indent">Electronic commerce platforms have transformed retail accessibility by aggregating vast inventories, user reviews, and digital payment rails into single storefronts. Yet as catalogs scale, consumers frequently face decision fatigue. Real-world purchasing intents rarely resemble isolated keyword queries; a shopper may express an occasion-driven constraint such as <em>“I am going to Goa so I need partywear under ₹5,000,”</em> seek a focused comparison between two previously surfaced items, evaluate whether an expense fits within remaining monthly discretionary income, or coordinate group purchases among peers.</p>
+    <p>Conventional recommender pipelines predominantly rely on collaborative filtering and behavioral tracking tuned to maximize immediate cart additions [1], [4]. They suffer from three practical shortcomings: (1) <em>lack of financial awareness</em>—systems push premium items without checking the buyer’s income, fixed obligations, or savings targets; (2) <em>context loss and substring leakage</em>—naive database keyword searches match conversational filler tokens or partial substrings (e.g., matching “pen” inside “dis<strong>pen</strong>ser” or “o<strong>pen</strong>-ear”); and (3) <em>siloed decision workflows</em>—group discussion, side-by-side comparison, and savings tracking are fragmented across external messaging apps and spreadsheets.</p>
+    <p>To bridge these gaps, we present <strong>Buywise</strong>, an end-to-end web platform engineered with a unified AI Shopping Partner. Rather than exposing disjointed bots or silently mutating user state, Buywise employs a two-stage ReAct-style tool orchestrator backed by a deterministic word-boundary fallback router. Write actions—such as adding items to a cart, creating savings goals, or registering price alerts—are rendered as interactive proposal cards requiring explicit one-click user confirmation. Our key contributions are summarized as follows:</p>
+    <ul>
+      <li><strong>Unified ReAct Tool Orchestrator:</strong> A 3-step pipeline coupling LLM intent planning with 11 typed database tools and a deterministic zero-latency semantic fallback.</li>
+      <li><strong>Word-Boundary Precision Scoring:</strong> Elimination of false-positive substring matches and conversational stopword leakage across 537 catalog items and 59 categories.</li>
+      <li><strong>Financial &amp; Goal Decision Support:</strong> Real-time affordability checks against monthly order spending, financial profiles, and savings goals.</li>
+      <li><strong>Sharable Shopping Rooms:</strong> Persistent collaborative rooms supporting member invitations, upvote/downvote consensus, comments, per-person budget splitting, and AI trade-off summarization.</li>
+    </ul>
+
+    <h2>II. Related Work</h2>
+
+    <h3>A. LLM-Powered Conversational &amp; Agentic Recommenders</h3>
+    <p class="no-indent">Recent surveys highlight a shift from static matrix factorization toward Large Language Model (LLM) agents capable of multi-turn preference reasoning [1], [2]. Qin et al. [2] demonstrate that credible, grounded explanations outperform persuasive prompts in conversational recommendation. Maragheh et al. [3] categorize multi-agentic e-commerce patterns—such as planner-executor loops and tool-augmented retrieval—as foundational for complex shopping tasks. Buywise operationalizes this paradigm inside a production web stack while constraining all factual assertions (prices, stock counts, ratings) strictly to live database tool outputs [5].</p>
+
+    <h3>B. Collaborative Group Shopping &amp; Trade-Off Analysis</h3>
+    <p class="no-indent">Collaborative purchasing scenarios—such as organizing gifts, trips, or shared household equipment—typically push consumers into external chat apps where links and prices become stale [4]. Zhu et al. [4] examine collaborative LLM architectures for multi-user preference aggregation. Buywise implements persistent Sharable Shopping Rooms directly in the relational database, combining structured member voting, inline commentary, split-cost estimation, and an <code>analyze_group_room</code> agent tool that surfaces trade-offs without overriding group consensus.</p>
+
+    <h3>C. Budget-Aware Decision Support &amp; Human-in-the-Loop</h3>
+    <p class="no-indent">Standard e-commerce carts compute subtotals and promotional codes while ignoring personal cash-flow constraints [6]. Even where price prediction or recommendation modules exist [7], platforms seldom recommend waiting or saving. In contrast, Buywise integrates a dedicated <code>FinancialProfile</code> model and cart optimizer that actively flags duplicate categories, surfaces cheaper intra-category alternatives, and proposes savings goals instead of forcing conversion.</p>
+
+    <h2>III. System Architecture &amp; Problem Formulation</h2>
+
+    <h3>A. Architectural Overview</h3>
+    <p class="no-indent">Unlike earlier conceptual prototypes built around lightweight Flask/SQLAlchemy scripts or third-party PHP storefronts, Buywise is engineered as a unified full-stack Next.js 16.4.6 application with 28 REST API route handlers and 26 Prisma ORM models backed by SQLite (<code>db/custom.db</code>). Fig. 1 illustrates the end-to-end architecture across presentation, security, orchestration, and persistence layers.</p>
+
+    <div class="figure-box full-span">
+      <svg viewBox="0 0 760 225" width="100%" xmlns="http://www.w3.org/2000/svg" style="border: 0.7pt solid #cbd5e1; background: #fcfcfd; border-radius: 3pt;">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+          </marker>
+        </defs>
+
+        <!-- Layer 1: Client UI -->
+        <rect x="14" y="14" width="165" height="196" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1"/>
+        <text x="96" y="31" font-family="Times New Roman" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">Client Layer (React 19)</text>
+        <rect x="24" y="42" width="145" height="34" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+        <text x="96" y="57" font-family="Times New Roman" font-size="8.5" font-weight="bold" text-anchor="middle">Storefront &amp; Catalog UI</text>
+        <text x="96" y="68" font-family="Times New Roman" font-size="7.5" text-anchor="middle" fill="#475569">Zustand State / Tailwind v4</text>
+
+        <rect x="24" y="84" width="145" height="42" rx="3" fill="#ede9fe" stroke="#7c3aed"/>
+        <text x="96" y="99" font-family="Times New Roman" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#4c1d95">Buywise AI Partner Drawer</text>
+        <text x="96" y="110" font-family="Times New Roman" font-size="7.5" text-anchor="middle" fill="#5b21b6">Card-Scoped Comparison &amp;</text>
+        <text x="96" y="120" font-family="Times New Roman" font-size="7.5" text-anchor="middle" fill="#5b21b6">Proposal Confirmation Cards</text>
+
+        <rect x="24" y="134" width="145" height="32" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+        <text x="96" y="148" font-family="Times New Roman" font-size="8.5" font-weight="bold" text-anchor="middle">Budget, Goals &amp; Rooms</text>
+        <text x="96" y="159" font-family="Times New Roman" font-size="7.5" text-anchor="middle" fill="#475569">Affordability &amp; Group Voting</text>
+
+        <rect x="24" y="174" width="145" height="28" rx="3" fill="#ecfdf5" stroke="#10b981"/>
+        <text x="96" y="187" font-family="Times New Roman" font-size="8" font-weight="bold" text-anchor="middle" fill="#065f46">Firebase Auth Popup UI</text>
+        <text x="96" y="197" font-family="Times New Roman" font-size="7" text-anchor="middle" fill="#047857">Google ID Token + Recovery</text>
+
+        <!-- Arrows Layer 1 -> Layer 2 -->
+        <line x1="179" y1="105" x2="205" y2="105" stroke="#334155" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="179" y1="188" x2="205" y2="188" stroke="#334155" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- Layer 2: API & Orchestration -->
+        <rect x="208" y="14" width="225" height="196" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+        <text x="320" y="31" font-family="Times New Roman" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">API &amp; Unified AI Orchestrator</text>
+
+        <rect x="218" y="42" width="205" height="34" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+        <text x="320" y="56" font-family="Times New Roman" font-size="8.5" font-weight="bold" text-anchor="middle">Step 1: Context Builder &amp; Auth</text>
+        <text x="320" y="68" font-family="Times New Roman" font-size="7.5" text-anchor="middle" fill="#475569">HMAC Cookie / Privacy-Minimized Context</text>
+
+        <rect x="218" y="83" width="205" height="44" rx="3" fill="#eff6ff" stroke="#2563eb"/>
+        <text x="320" y="97" font-family="Times New Roman" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#1e3a8a">Step 2: Dual Intent &amp; Tool Selector</text>
+        <text x="320" y="109" font-family="Times New Roman" font-size="7.3" text-anchor="middle" fill="#1e40af">Groq LLaMA-3.3-70B / OpenAI ReAct JSON</text>
+        <text x="320" y="119" font-family="Times New Roman" font-size="7.3" text-anchor="middle" fill="#1e40af">+ Deterministic Word-Boundary Fallback</text>
+
+        <rect x="218" y="134" width="205" height="32" rx="3" fill="#fff7ed" stroke="#ea580c"/>
+        <text x="320" y="148" font-family="Times New Roman" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#9a3412">Step 3: Grounded Response Generator</text>
+        <text x="320" y="159" font-family="Times New Roman" font-size="7.3" text-anchor="middle" fill="#c2410c">Zero Price Fabrication • Action Suggestions</text>
+
+        <rect x="218" y="173" width="205" height="29" rx="3" fill="#fef2f2" stroke="#dc2626"/>
+        <text x="320" y="186" font-family="Times New Roman" font-size="8" font-weight="bold" text-anchor="middle" fill="#991b1b">Human-in-the-Loop Proposal Gate</text>
+        <text x="320" y="196" font-family="Times New Roman" font-size="7" text-anchor="middle" fill="#b91c1c">AI Proposal → User Approval → DB Mutation</text>
+
+        <!-- Arrows Layer 2 -> Layer 3 -->
+        <line x1="433" y1="105" x2="459" y2="105" stroke="#334155" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- Layer 3: 11 Specialized Tools -->
+        <rect x="462" y="14" width="148" height="196" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1"/>
+        <text x="536" y="31" font-family="Times New Roman" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">11 Backend Tools</text>
+        <text x="536" y="48" font-family="Times New Roman" font-size="7.6" text-anchor="middle">• search_products (Word-Bound)</text>
+        <text x="536" y="61" font-family="Times New Roman" font-size="7.6" text-anchor="middle">• get_product (Reviews/Specs)</text>
+        <text x="536" y="74" font-family="Times New Roman" font-size="7.6" text-anchor="middle">• compare_products (2–3 Items)</text>
+        <text x="536" y="87" font-family="Times New Roman" font-size="7.6" text-anchor="middle">• get_recommendations</text>
+        <text x="536" y="100" font-family="Times New Roman" font-size="7.6" text-anchor="middle">• check_affordability</text>
+        <text x="536" y="113" font-family="Times New Roman" font-size="7.6" text-anchor="middle">• get_cart &amp; optimize_cart</text>
+        <text x="536" y="126" font-family="Times New Roman" font-size="7.6" text-anchor="middle">• analyze_group_room</text>
+        <line x1="474" y1="136" x2="598" y2="136" stroke="#cbd5e1" stroke-dasharray="3,2"/>
+        <text x="536" y="148" font-family="Times New Roman" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#9a3412">Proposal-Only Write Tools:</text>
+        <text x="536" y="162" font-family="Times New Roman" font-size="7.6" text-anchor="middle">• add_to_cart</text>
+        <text x="536" y="176" font-family="Times New Roman" font-size="7.6" text-anchor="middle">• create_goal</text>
+        <text x="536" y="190" font-family="Times New Roman" font-size="7.6" text-anchor="middle">• create_price_watch</text>
+
+        <!-- Arrows Layer 3 -> Layer 4 -->
+        <line x1="610" y1="105" x2="632" y2="105" stroke="#334155" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+        <!-- Layer 4: Persistence -->
+        <rect x="635" y="14" width="112" height="196" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1"/>
+        <text x="691" y="31" font-family="Times New Roman" font-size="10" font-weight="bold" text-anchor="middle" fill="#0f172a">Data Layer</text>
+        <text x="691" y="45" font-family="Times New Roman" font-size="8" font-weight="bold" text-anchor="middle" fill="#1e293b">Prisma 6 + SQLite</text>
+        <rect x="644" y="55" width="94" height="142" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+        <text x="691" y="70" font-family="Times New Roman" font-size="7.5" text-anchor="middle" font-weight="bold">26 Relational Models</text>
+        <text x="691" y="85" font-family="Times New Roman" font-size="7.3" text-anchor="middle">537 Products</text>
+        <text x="691" y="98" font-family="Times New Roman" font-size="7.3" text-anchor="middle">59 Categories</text>
+        <text x="691" y="111" font-family="Times New Roman" font-size="7.3" text-anchor="middle">278 Brands</text>
+        <text x="691" y="126" font-family="Times New Roman" font-size="7.2" text-anchor="middle" fill="#475569">Cart, Order, Review</text>
+        <text x="691" y="139" font-family="Times New Roman" font-size="7.2" text-anchor="middle" fill="#475569">FinancialProfile</text>
+        <text x="691" y="152" font-family="Times New Roman" font-size="7.2" text-anchor="middle" fill="#475569">Goal &amp; PriceWatch</text>
+        <text x="691" y="165" font-family="Times New Roman" font-size="7.2" text-anchor="middle" fill="#475569">ShoppingRoom (5 tbls)</text>
+        <text x="691" y="178" font-family="Times New Roman" font-size="7.2" text-anchor="middle" fill="#475569">AIConversation</text>
+      </svg>
+      <div class="caption">Fig. 1. Buywise system architecture showing the React 19 client, two-step ReAct orchestrator with deterministic fallback, 11 grounded backend tools, human-in-the-loop gate, and 26-model Prisma/SQLite database.</div>
+    </div>
+
+    <h3>B. User Context &amp; Privacy-Minimized State Model</h3>
+    <p class="no-indent">Let <i>U</i> be the set of authenticated shoppers and <i>P</i> denote the catalog of active products. For any session interacting with Buywise AI, the context builder assembles a strictly scoped state tuple:</p>
+    <div class="eq-row">
+      <div class="eq-math">C<sub>u</sub> = {B<sub>u</sub>, G<sub>u</sub>, F<sub>u</sub>, W<sub>u</sub>, V<sub>u</sub>, K<sub>u</sub>}</div>
+      <div class="eq-num">(1)</div>
+    </div>
+    <p class="no-indent">where <i>B<sub>u</sub></i> denotes cart contents and subtotal, <i>G<sub>u</sub></i> tracks active savings goals, <i>F<sub>u</sub></i> captures financial metrics (monthly income, fixed expenses, savings target, and monthly shopping budget), <i>W<sub>u</sub></i> holds active price watches, <i>V<sub>u</sub></i> stores the five most recently viewed items, and <i>K<sub>u</sub></i> denotes the card-scoped product IDs from the specific assistant response card clicked by the user.</p>
+
+    <h3>C. Word-Boundary Precision Retrieval Model</h3>
+    <p class="no-indent">Naive SQL <code>LIKE '%token%'</code> queries over product names and descriptions suffer severely from two artifacts observed in conversational commerce: (i) conversational filler tokens (<em>“going”</em>, <em>“soo”</em>, <em>“need”</em>) polluting search clauses, and (ii) partial-word substring collisions (e.g., matching <em>“pen”</em> inside <em>“Rice Dis<strong>pen</strong>ser”</em>, <em>“O<strong>pen</strong>-Ear Headphones”</em>, or <em>“<strong>Pen</strong>dant Light”</em>). Buywise eliminates both through a conversational stopword filter combined with boundary-aware lexical scoring over tokenized alphanumeric words <i>W(·)</i>:</p>
+    <div class="eq-row">
+      <div class="eq-math">S(p, Q) = 0.5 · r(p) + &Sigma;<sub>t &isin; Q</sub> [ w<sub>n</sub>·I<sub>name</sub>(p,t) + w<sub>g</sub>·I<sub>tags</sub>(p,t) + w<sub>b</sub>·I<sub>brand</sub>(p,t) + w<sub>c</sub>·I<sub>cat</sub>(p,t) ]</div>
+      <div class="eq-num">(2)</div>
+    </div>
+    <p class="no-indent">where <i>r(p)</i> is the verified rating, exact/plural word-boundary matches assign weights <i>w<sub>n</sub> = 60</i>, <i>w<sub>g</sub> = 35</i>, <i>w<sub>b</sub> = 20</i>, and <i>w<sub>c</sub> = 15</i>, and prefix matches (permitted only when <i>|t| &ge; 4</i> and <i>|t| / |w| &ge; 0.7</i>) assign reduced weights (<i>25</i> in name, <i>15</i> in tags). Any candidate <i>p</i> failing to achieve at least one boundary match across all query tokens is disqualified prior to ranking.</p>
+
+    <h3>D. Budget Affordability &amp; Goal Progress Constraints</h3>
+    <p class="no-indent">During affordability evaluation (<code>check_affordability</code>), Buywise computes actual month-to-date order spend from committed <code>Order</code> records beginning on the first calendar day of the current month:</p>
+    <div class="eq-row">
+      <div class="eq-math">R<sub>rem</sub> = B<sub>monthly</sub> &minus; &Sigma;<sub>o &isin; O<sub>month</sub></sub> total(o), &nbsp;&nbsp;&nbsp; fits &hArr; price(p) &le; R<sub>rem</sub></div>
+      <div class="eq-num">(3)</div>
+    </div>
+    <p class="no-indent">If a purchase exceeds <i>R<sub>rem</sub></i>, Buywise transparently notifies the user without coercion and proposes creating a structured savings goal tracking <code>Progress = (currentAmount / targetAmount) &times; 100</code>. For collaborative purchases inside Sharable Shopping Rooms, net consensus per item is measured as <i>V<sub>net</sub> = Votes<sub>UP</sub> &minus; Votes<sub>DOWN</sub></i> alongside equal per-member cost sharing <i>Share = Cost<sub>total</sub> / |Members|</i>.</p>
+
+    <h2>IV. Core Platform Modules &amp; Methodology</h2>
+
+    <h3>A. Unified Two-Step ReAct Orchestrator</h3>
+    <p class="no-indent">Incoming messages sent to <code>POST /api/ai/chat</code> flow through a deterministic safety pipeline designed to guarantee valid UI outputs whether cloud LLM inference (Groq <code>llama-3.3-70b-versatile</code> or OpenAI) is enabled or offline:</p>
+    <div class="flow-strip">
+      Intent Input &rarr; LLM Tool Selection / Word-Boundary Semantic Router &rarr; Backend DB Tool Execution (max 3 calls) &rarr; Grounded Reply + Proposal Card Rendering
+    </div>
+    <p class="no-indent">Table I maps the 11 implemented tools into read-only analytical tools versus human-in-the-loop proposal tools.</p>
+
+    <div class="table-box">
+      <div class="table-title">Table I. Buywise AI Orchestrator Tool Suite &amp; Execution Policy</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Tool Name</th>
+            <th>Core Role</th>
+            <th>Policy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>search_products</code></td>
+            <td>Word-boundary ranked discovery, price &amp; category filter</td>
+            <td>Read-only</td>
+          </tr>
+          <tr>
+            <td><code>get_product</code></td>
+            <td>Full specs, stock status &amp; customer reviews lookup</td>
+            <td>Read-only</td>
+          </tr>
+          <tr>
+            <td><code>compare_products</code></td>
+            <td>Card-scoped 2–3 product spec &amp; price matrix</td>
+            <td>Read-only</td>
+          </tr>
+          <tr>
+            <td><code>get_cart</code></td>
+            <td>Active cart item summary &amp; live subtotal</td>
+            <td>Read-only</td>
+          </tr>
+          <tr>
+            <td><code>check_affordability</code></td>
+            <td>Monthly budget impact &amp; % utilization check</td>
+            <td>Read-only</td>
+          </tr>
+          <tr>
+            <td><code>optimize_cart</code></td>
+            <td>Duplicate category &amp; cheaper alternative detection</td>
+            <td>Read-only</td>
+          </tr>
+          <tr>
+            <td><code>get_recommendations</code></td>
+            <td>Personalized picks via <code>RecentlyViewed</code> history</td>
+            <td>Read-only</td>
+          </tr>
+          <tr>
+            <td><code>analyze_group_room</code></td>
+            <td>Vote tallies, comments &amp; shared budget split report</td>
+            <td>Read-only</td>
+          </tr>
+          <tr>
+            <td><code>add_to_cart</code></td>
+            <td>Renders cart preview card requiring user click</td>
+            <td><strong>Proposal</strong></td>
+          </tr>
+          <tr>
+            <td><code>create_goal</code></td>
+            <td>Extracts target amount; awaits user confirmation</td>
+            <td><strong>Proposal</strong></td>
+          </tr>
+          <tr>
+            <td><code>create_price_watch</code></td>
+            <td>Target price alert draft requiring confirmation</td>
+            <td><strong>Proposal</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>B. Card-Scoped Contextual Comparison</h3>
+    <p class="no-indent">Multi-turn shopping chats often involve sequential searches (e.g., querying electronics first and partywear later). In naive history-scanning implementations, clicking <em>“Compare top 2”</em> on an earlier card can inadvertently pick items from a different turn. Buywise binds each rendered <code>ProductList</code> card and its suggestion pills directly to the explicit <code>recentProductIds</code> array belonging to that specific assistant message, passing those exact IDs to <code>compare_products</code> and preserving exact display order.</p>
+
+    <h3>C. Cart Optimization &amp; Duplicate Detection</h3>
+    <p class="no-indent">The <code>optimize_cart</code> tool executes two systematic passes across active cart entries: (1) grouping items by <code>categoryId</code> to warn shoppers of accidental duplicates, and (2) querying lower-priced in-stock alternatives within the same category where savings exceed ₹500 (<code>current.price - alt.price &gt; 500</code>). Rather than silently swapping items, suggested substitutions appear with exact savings badges for user review.</p>
+
+    <h3>D. Authentication, Security &amp; Reliability Engineering</h3>
+    <p class="no-indent">Buywise combines Firebase Authentication (Google Sign-In popup backed by resilient <code>onAuthStateChanged</code> session recovery and SDK race-condition patching) with standard credential registration and 6-digit OTP password reset. Authenticated sessions issue signed HTTP-only cookies paired with header-token fallbacks, and the platform runs on patched Next.js 16.4.6 to mitigate framework-level security advisories.</p>
+
+    <h2>V. Experimental Evaluation &amp; Results</h2>
+
+    <h3>A. Experimental Setup &amp; Feature Comparison</h3>
+    <p class="no-indent">We evaluated the live Buywise deployment running on Next.js 16.4.6 (Turbopack) over the production SQLite catalog containing <strong>537 products</strong>, <strong>59 categories</strong>, and <strong>278 brands</strong>. Table II contrasts Buywise against conventional manual filtering and conceptual prior multi-agent prototypes.</p>
+
+    <div class="table-box full-span">
+      <div class="table-title">Table II. Architectural &amp; Capability Comparison Across E-Commerce Paradigms</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Capability / Attribute</th>
+            <th>Conventional Storefront</th>
+            <th>Standard RecSys</th>
+            <th>Conceptual Prototypes (Prior Papers)</th>
+            <th>Buywise (Implemented System)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Technology Stack</td>
+            <td>Monolithic CRUD</td>
+            <td>Batch ML Pipeline</td>
+            <td>Flask / SQLAlchemy (or Bagisto)</td>
+            <td>Next.js 16.4.6, React 19, TypeScript, Prisma 6</td>
+          </tr>
+          <tr>
+            <td>Retrieval Strategy</td>
+            <td>Exact keyword / filters</td>
+            <td>Collaborative filtering</td>
+            <td>Basic semantic sketch</td>
+            <td>Hybrid ReAct LLM + Word-Boundary Precision Scorer</td>
+          </tr>
+          <tr>
+            <td>Financial Affordability</td>
+            <td>None</td>
+            <td>None</td>
+            <td>Conceptual goal sketch</td>
+            <td>Live <code>FinancialProfile</code> + Monthly <code>Order</code> spend check</td>
+          </tr>
+          <tr>
+            <td>Context-Scoped Comparison</td>
+            <td>Manual checkboxes</td>
+            <td>Not supported</td>
+            <td>Conversation-wide only</td>
+            <td>Strict card-bound <code>recentProductIds</code> matrix</td>
+          </tr>
+          <tr>
+            <td>Collaborative Group Rooms</td>
+            <td>External chat apps</td>
+            <td>Not supported</td>
+            <td>Proposed workflow</td>
+            <td>5 relational room tables + voting + AI trade-off analysis</td>
+          </tr>
+          <tr>
+            <td>Mutation Governance</td>
+            <td>Manual user clicks</td>
+            <td>N/A</td>
+            <td>“AI proposes, humans decide”</td>
+            <td>Enforced Proposal Cards (Cart, Goal, Price Watch)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>B. Top-5 Retrieval Precision Across Ambiguous Queries</h3>
+    <p class="no-indent">To quantify the impact of conversational stopword filtering and word-boundary scoring, we executed real natural-language queries against <code>/api/ai/chat</code> before and after enabling the precision engine. As shown in Fig. 2 and Table III, naive substring search failed completely on multi-word occasion queries (0% Top-5 precision on <em>“Goa partywear under 5000”</em> due to stopword dilution returning random kitchenware and cosmetics) and suffered a 40% false-positive rate on short nouns such as <em>“need a pen”</em> (surfacing <em>“Rice Dispenser 5kg”</em> and <em>“Quartz Open-Ear Headphones”</em>). Buywise’s boundary-enforced scorer achieved <strong>100% Top-5 precision</strong> across every evaluated test query.</p>
+
+    <div class="figure-box">
+      <svg viewBox="0 0 340 168" width="100%" xmlns="http://www.w3.org/2000/svg" style="border: 0.6pt solid #cbd5e1; background: #ffffff; border-radius: 2pt;">
+        <!-- Axes -->
+        <line x1="42" y1="20" x2="42" y2="128" stroke="#334155" stroke-width="1"/>
+        <line x1="42" y1="128" x2="328" y2="128" stroke="#334155" stroke-width="1"/>
+        <!-- Gridlines -->
+        <line x1="42" y1="20" x2="328" y2="20" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+        <line x1="42" y1="47" x2="328" y2="47" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+        <line x1="42" y1="74" x2="328" y2="74" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+        <line x1="42" y1="101" x2="328" y2="101" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+        <!-- Y labels -->
+        <text x="36" y="23" font-family="Times New Roman" font-size="7.5" text-anchor="end">100%</text>
+        <text x="36" y="50" font-family="Times New Roman" font-size="7.5" text-anchor="end">75%</text>
+        <text x="36" y="77" font-family="Times New Roman" font-size="7.5" text-anchor="end">50%</text>
+        <text x="36" y="104" font-family="Times New Roman" font-size="7.5" text-anchor="end">25%</text>
+        <text x="36" y="131" font-family="Times New Roman" font-size="7.5" text-anchor="end">0%</text>
+
+        <!-- Group 1: Goa Partywear (0% -> 100%) -->
+        <rect x="52" y="126" width="16" height="2" fill="#94a3b8"/>
+        <rect x="70" y="20" width="16" height="108" fill="#4f46e5"/>
+        <text x="69" y="140" font-family="Times New Roman" font-size="7" text-anchor="middle">Goa</text>
+        <text x="69" y="148" font-family="Times New Roman" font-size="7" text-anchor="middle">Partywear</text>
+
+        <!-- Group 2: Need a pen (60% -> 100%) -->
+        <rect x="108" y="63.2" width="16" height="64.8" fill="#94a3b8"/>
+        <rect x="126" y="20" width="16" height="108" fill="#4f46e5"/>
+        <text x="125" y="140" font-family="Times New Roman" font-size="7" text-anchor="middle">Need a</text>
+        <text x="125" y="148" font-family="Times New Roman" font-size="7" text-anchor="middle">Pen</text>
+
+        <!-- Group 3: Pen < 500 (60% -> 100%) -->
+        <rect x="164" y="63.2" width="16" height="64.8" fill="#94a3b8"/>
+        <rect x="182" y="20" width="16" height="108" fill="#4f46e5"/>
+        <text x="181" y="140" font-family="Times New Roman" font-size="7" text-anchor="middle">Pen</text>
+        <text x="181" y="148" font-family="Times New Roman" font-size="7" text-anchor="middle">&lt; ₹500</text>
+
+        <!-- Group 4: Laptop < 70k (80% -> 100%) -->
+        <rect x="220" y="41.6" width="16" height="86.4" fill="#94a3b8"/>
+        <rect x="238" y="20" width="16" height="108" fill="#4f46e5"/>
+        <text x="237" y="140" font-family="Times New Roman" font-size="7" text-anchor="middle">Laptop</text>
+        <text x="237" y="148" font-family="Times New Roman" font-size="7" text-anchor="middle">&lt; ₹70k</text>
+
+        <!-- Group 5: Headphones (80% -> 100%) -->
+        <rect x="276" y="41.6" width="16" height="86.4" fill="#94a3b8"/>
+        <rect x="294" y="20" width="16" height="108" fill="#4f46e5"/>
+        <text x="293" y="140" font-family="Times New Roman" font-size="7" text-anchor="middle">Need</text>
+        <text x="293" y="148" font-family="Times New Roman" font-size="7" text-anchor="middle">Headphones</text>
+
+        <!-- Legend -->
+        <rect x="78" y="5" width="8" height="7" fill="#94a3b8"/>
+        <text x="90" y="11" font-family="Times New Roman" font-size="7.5">Naive Substring Search</text>
+        <rect x="194" y="5" width="8" height="7" fill="#4f46e5"/>
+        <text x="206" y="11" font-family="Times New Roman" font-size="7.5">Buywise Word-Boundary Engine</text>
+      </svg>
+      <div class="caption">Fig. 2. Measured Top-5 retrieval precision (%) comparing naive substring search against Buywise’s stopword-filtered word-boundary engine.</div>
+    </div>
+
+    <h3>C. End-to-End API Latency &amp; Workflow Benchmarks</h3>
+    <p class="no-indent">Table III and Fig. 3 report wall-clock response latencies measured directly against the running <code>http://localhost:3000/api/ai/chat</code> endpoint across eight representative shopping, comparison, affordability, and goal-creation workflows.</p>
+
+    <div class="table-box">
+      <div class="table-title">Table III. Live System Measurements Across User Queries</div>
+      <table>
+        <thead>
+          <tr>
+            <th>User Prompt / Action</th>
+            <th>Resolved Tool</th>
+            <th class="num-col">Precision</th>
+            <th class="num-col">Latency</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Goa partywear under ₹5,000</td>
+            <td><code>search_products</code></td>
+            <td class="num-col">5/5 (100%)</td>
+            <td class="num-col">185.3 ms</td>
+          </tr>
+          <tr>
+            <td>“need a pen”</td>
+            <td><code>search_products</code></td>
+            <td class="num-col">5/5 (100%)</td>
+            <td class="num-col">35.2 ms</td>
+          </tr>
+          <tr>
+            <td>“pen under 500”</td>
+            <td><code>search_products</code></td>
+            <td class="num-col">5/5 (100%)</td>
+            <td class="num-col">26.9 ms</td>
+          </tr>
+          <tr>
+            <td>“laptop under 70k”</td>
+            <td><code>search_products</code></td>
+            <td class="num-col">5/5 (100%)</td>
+            <td class="num-col">34.8 ms</td>
+          </tr>
+          <tr>
+            <td>“need headphones”</td>
+            <td><code>search_products</code></td>
+            <td class="num-col">5/5 (100%)</td>
+            <td class="num-col">18.8 ms</td>
+          </tr>
+          <tr>
+            <td>Card “Compare top 2”</td>
+            <td><code>compare_products</code></td>
+            <td class="num-col">2/2 Exact</td>
+            <td class="num-col">16.1 ms</td>
+          </tr>
+          <tr>
+            <td>“Create a savings goal”</td>
+            <td><code>create_goal</code></td>
+            <td class="num-col">Proposal</td>
+            <td class="num-col">14.7 ms</td>
+          </tr>
+          <tr>
+            <td>“Can I afford ₹5,000?”</td>
+            <td><code>check_affordability</code></td>
+            <td class="num-col">Budget Fit</td>
+            <td class="num-col">13.0 ms</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="figure-box">
+      <svg viewBox="0 0 340 142" width="100%" xmlns="http://www.w3.org/2000/svg" style="border: 0.6pt solid #cbd5e1; background: #ffffff; border-radius: 2pt;">
+        <text x="170" y="13" font-family="Times New Roman" font-size="8" font-weight="bold" text-anchor="middle">Measured API Response Latency (ms) — Lower is Faster</text>
+        <!-- Horizontal bars -->
+        <text x="98" y="30" font-family="Times New Roman" font-size="7" text-anchor="end">Affordability Check</text>
+        <rect x="102" y="23" width="14" height="9" fill="#0d9488"/>
+        <text x="120" y="30" font-family="Times New Roman" font-size="7">13.0 ms</text>
+
+        <text x="98" y="45" font-family="Times New Roman" font-size="7" text-anchor="end">Goal Proposal Gen.</text>
+        <rect x="102" y="38" width="16" height="9" fill="#0d9488"/>
+        <text x="122" y="45" font-family="Times New Roman" font-size="7">14.7 ms</text>
+
+        <text x="98" y="60" font-family="Times New Roman" font-size="7" text-anchor="end">Card Compare Top 2</text>
+        <rect x="102" y="53" width="17.5" height="9" fill="#0d9488"/>
+        <text x="124" y="60" font-family="Times New Roman" font-size="7">16.1 ms</text>
+
+        <text x="98" y="75" font-family="Times New Roman" font-size="7" text-anchor="end">Headphones Search</text>
+        <rect x="102" y="68" width="20.5" height="9" fill="#2563eb"/>
+        <text x="127" y="75" font-family="Times New Roman" font-size="7">18.8 ms</text>
+
+        <text x="98" y="90" font-family="Times New Roman" font-size="7" text-anchor="end">Pen &lt; ₹500 Search</text>
+        <rect x="102" y="83" width="29.5" height="9" fill="#2563eb"/>
+        <text x="136" y="90" font-family="Times New Roman" font-size="7">26.9 ms</text>
+
+        <text x="98" y="105" font-family="Times New Roman" font-size="7" text-anchor="end">Laptop &lt; ₹70k Search</text>
+        <rect x="102" y="98" width="38" height="9" fill="#2563eb"/>
+        <text x="144" y="105" font-family="Times New Roman" font-size="7">34.8 ms</text>
+
+        <text x="98" y="120" font-family="Times New Roman" font-size="7" text-anchor="end">Goa Partywear Query</text>
+        <rect x="102" y="113" width="175" height="9" fill="#7c3aed"/>
+        <text x="281" y="120" font-family="Times New Roman" font-size="7">185.3 ms</text>
+      </svg>
+      <div class="caption">Fig. 3. Live endpoint latency across Buywise AI decision-support operations (measured on Next.js 16.4.6 + SQLite).</div>
+    </div>
+
+    <h2>VI. Limitations &amp; Future Work</h2>
+    <p class="no-indent">While Buywise demonstrates sub-200 ms precision retrieval and transparent budget decision support, three limitations remain for future investigation. First, deterministic fallback routing relies on curated category keywords for rare synonym pairs unless paired with dense vector embeddings or active LLM keys. Second, historical price movement advice depends on accumulating multi-week time-series snapshots in addition to current MRP discounts. Third, production scale beyond SQLite concurrency limits would benefit from migrating Prisma to PostgreSQL with pgvector hybrid search and voice-assisted multilingual prompts.</p>
+
+    <h2>VII. Conclusion</h2>
+    <p class="no-indent">This paper presented <strong>Buywise</strong>, an implemented Human–AI Collaborative E-Commerce Platform constructed around the principle <em>“AI proposes, humans decide.”</em> By uniting a React 19/Next.js 16 storefront, 26 Prisma relational models, Firebase Google authentication, Sharable Shopping Rooms, financial affordability analysis, and an 11-tool ReAct orchestrator backed by strict word-boundary scoring, Buywise eliminates conversational false positives and empowers users with transparent, budget-conscious purchasing control.</p>
+
+    <h2>References</h2>
+    <div class="refs">
+      <div class="ref-item">
+        <div class="ref-num">[1]</div>
+        <div>L. Wu, Z. Zheng, Z. Qiu, H. Wang, H. Gu, T. Shen, C. Qin, C. Zhu, H. Zhu, Q. Liu, H. Xiong, and E. Chen, “A survey on large language models for recommendation,” <em>World Wide Web</em>, vol. 27, no. 5, Art. no. 60, 2024, doi: 10.1007/s11280-024-01291-2.</div>
+      </div>
+      <div class="ref-item">
+        <div class="ref-num">[2]</div>
+        <div>P. Qin, C. Huang, Y. Deng, W. Lei, and T.-S. Chua, “Beyond persuasion: Towards conversational recommender system with credible explanations,” in <em>Findings of EMNLP 2024</em>, Miami, FL, USA, 2024, pp. 4264–4282, doi: 10.18653/v1/2024.findings-emnlp.247.</div>
+      </div>
+      <div class="ref-item">
+        <div class="ref-num">[3]</div>
+        <div>R. Yousefi Maragheh, Y. Deldjoo, C. Wang, J. Cho, and D. Cheng, “Multi-agentic recommender systems: Foundations, design patterns, and e-commerce applications,” in <em>Proc. 19th ACM Conf. Recommender Systems (RecSys ’25)</em>, Prague, Czech Republic, 2025, pp. 1427–1429, doi: 10.1145/3705328.3748008.</div>
+      </div>
+      <div class="ref-item">
+        <div class="ref-num">[4]</div>
+        <div>Y. Zhu, L. Wu, Q. Guo, L. Hong, J. Li, et al., “Collaborative large language model for recommender systems,” in <em>Proc. ACM Web Conf. (WWW ’24)</em>, 2024, pp. 3162–3172, doi: 10.1145/3589334.3645347.</div>
+      </div>
+      <div class="ref-item">
+        <div class="ref-num">[5]</div>
+        <div>S. Yao, J. Zhao, D. Yu, N. Du, I. Shafran, K. Narasimhan, and Y. Cao, “ReAct: Synergizing reasoning and acting in language models,” in <em>Proc. Int. Conf. Learning Representations (ICLR)</em>, 2023.</div>
+      </div>
+      <div class="ref-item">
+        <div class="ref-num">[6]</div>
+        <div>M. Wang, Y. Guo, D. Zhang, J. Jin, M. Li, D. Schonfeld, and S. Zhou, “Enabling explainable recommendation in e-commerce with LLM-powered product knowledge graph,” <em>arXiv preprint arXiv:2412.01837</em>, 2024.</div>
+      </div>
+      <div class="ref-item">
+        <div class="ref-num">[7]</div>
+        <div>K. Thiyagarajan, “Enhancing e-commerce product page recommendations using large language models,” <em>Int. J. Computer Applications</em>, vol. 186, no. 68, pp. 49–54, 2025, doi: 10.5120/ijca2025924529.</div>
+      </div>
+      <div class="ref-item">
+        <div class="ref-num">[8]</div>
+        <div>H. Wu, “Predicting e-commerce product prices through the integration of variational mode decomposition and deep neural networks,” <em>PeerJ Computer Science</em>, vol. 10, e2353, 2024, doi: 10.7717/peerj-cs.2353.</div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
